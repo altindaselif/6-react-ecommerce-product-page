@@ -1,0 +1,132 @@
+.headerNavbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-400);
+}
+
+.navbarMenuCloseButton {
+  display: none;
+}
+
+.navbarList {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-400);
+  list-style: none;
+}
+
+.navbarLink {
+  color: inherit;
+  font: var(--tp-4);
+  text-decoration: none;
+  position: relative;
+  cursor: pointer;
+  display: block;
+}
+
+.navbarLink:hover {
+  color: var(--grey-950);
+}
+
+.navbarLink::after {
+  content: "";
+  position: absolute;
+  bottom: -2.8rem;
+  left: 0;
+  width: 100%;
+  height: 0.4rem;
+  background-color: var(--orange-500);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.navbarLink:hover::after {
+  transform: scaleX(1);
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--grey-950);
+  opacity: 0.5;
+  z-index: 998;
+  display: none;
+}
+
+.overlay.active {
+  display: block;
+}
+
+@media (max-width: 48em) {
+  .headerNavbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 35%;
+    background-color: var(--white);
+    z-index: 999;
+    padding: var(--spacing-600) var(--spacing-1000);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-300);
+
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .headerNavbar.active {
+    transform: translateX(0);
+  }
+
+  .navbarList {
+    flex-direction: column;
+    align-items: start;
+    gap: var(--spacing-300);
+    width: 100%;
+  }
+
+  .navbarLink {
+    color: var(--grey-950);
+    font-weight: 700;
+    font-size: 1.8rem;
+  }
+
+  .navbarLink::after {
+    display: none;
+  }
+
+  .navbarMenuCloseButton {
+    display: block;
+    margin-bottom: var(--spacing-400);
+  }
+
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--grey-950);
+    opacity: 0.5;
+    z-index: 998;
+    display: none;
+  }
+
+  .overlay.active {
+    display: block;
+  }
+}
+
+@media (max-width: 24em) {
+  .headerNavbar {
+    display: flex;
+    width: 65%;
+    padding: var(--spacing-300);
+  }
+}

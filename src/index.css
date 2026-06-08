@@ -1,0 +1,89 @@
+:root {
+  /* Colors */
+  --white: #fff;
+  --black: #000;
+  --grey-950: #1d2026;
+  --grey-500: #69707d;
+  --grey-300: #c3cad9;
+  --grey-100: #e4e9f2;
+  --grey-50: #f6f8fd;
+  --orange-500: #ff7e1b;
+  --orange-300: #ffab6a;
+
+  /* Typography - Font Family */
+  --font-family: "Kumbh Sans", sans-serif;
+
+  /* Text Presets */
+  /* Weight Size/Line-Height Family */
+  --tp-1: 700 4.4rem/4.8rem var(--font-family);
+  --tp-2: 700 2.8rem/3.2rem var(--font-family);
+  --tp-3b: 700 1.6rem/2.6rem var(--font-family);
+  --tp-3r: 400 1.6rem/2.6rem var(--font-family);
+  --tp-4: 400 1.5rem/2.6rem var(--font-family);
+  --tp-5: 700 1.3rem/1.6rem var(--font-family);
+  --tp-5-letter-spacing: 0.2rem;
+  --tp-6: 700 1.2rem/1.5rem var(--font-family);
+  --tp-6-letter-spacing: 0.185rem;
+
+  /* Spacing */
+  --spacing-1600: 12.8rem;
+  --spacing-1300: 10.4rem;
+  --spacing-1200: 9.6rem;
+  --spacing-1000: 8rem;
+  --spacing-900: 7.2rem;
+  --spacing-700: 5.6rem;
+  --spacing-600: 4.8rem;
+  --spacing-500: 4rem;
+  --spacing-400: 3.2rem;
+  --spacing-300: 2.4rem;
+  --spacing-200: 1.6rem;
+  --spacing-100: 0.8rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  /* font-size: 10px; */
+  /* 10px / 16px = 0.625 = 62.5% */
+  /* Percentage of user's browser font-size setting */
+  font-size: 62.5%;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--grey-500);
+  background-color: var(--white);
+  min-height: 100vh;
+  padding: var(--spacing-400) var(--spacing-200);
+
+  display: flex;
+  justify-content: center;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 48em) {
+  body {
+    padding: 0;
+  }
+}

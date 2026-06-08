@@ -1,0 +1,150 @@
+.galleryContainer {
+  flex: 1;
+}
+
+.mainImgContainer {
+  position: relative;
+  cursor: pointer;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  margin-bottom: var(--spacing-400);
+
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.imgSliderTrack {
+  display: contents;
+}
+
+.mainImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.5rem;
+
+  grid-column: 1;
+  grid-row: 1;
+
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  z-index: 1;
+}
+
+.mainImg.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.mainImgPreviousButton,
+.mainImgNextButton {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+
+  background-color: var(--white);
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  z-index: 10;
+}
+
+.mainImgPreviousButton {
+  left: 1rem;
+}
+
+.mainImgNextButton {
+  right: 1rem;
+}
+
+.mainImgArrowIcon {
+  width: 1.3rem;
+  height: 1.8rem;
+  stroke: var(--grey-950);
+  transition: stroke 0.3s;
+}
+
+.mainImgPreviousButton:hover .mainImgArrowIcon path,
+.mainImgNextButton:hover .mainImgArrowIcon path {
+  stroke: var(--orange-500);
+}
+
+.sideImgsContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-400);
+}
+
+.sideImgButton {
+  border-radius: 1rem;
+  overflow: hidden;
+  cursor: pointer;
+  border: 0.2rem solid transparent;
+  background-color: var(--white);
+}
+
+.sideImg {
+  transition: opacity 0.2s;
+}
+
+.sideImgButton:hover .sideImg {
+  opacity: 0.6;
+}
+
+.sideImgButton.active {
+  border: 0.2rem solid var(--orange-500);
+}
+
+.sideImgButton.active .sideImg {
+  opacity: 0.25;
+}
+
+@media (max-width: 48em) {
+  .galleryContainer {
+    width: 100%;
+  }
+
+  .mainImgContainer {
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+
+  .imgSliderTrack {
+    width: 400%;
+    height: 100%;
+    display: flex;
+    transition: transform 0.5s;
+  }
+
+  .mainImg {
+    width: 25%;
+    height: 30rem;
+    object-fit: cover;
+    object-position: 50% 20%;
+    opacity: 1;
+  }
+
+  .sideImgsContainer {
+    display: none;
+  }
+
+  .mainImgPreviousButton,
+  .mainImgNextButton {
+    display: flex;
+  }
+}
+
+@media (max-width: 24em) {
+  .mainImgContainer,
+  .mainImg {
+    border-radius: 0;
+  }
+}

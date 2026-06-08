@@ -1,0 +1,83 @@
+.detailsSpan {
+  display: inline-block;
+  font: var(--tp-5);
+  letter-spacing: var(--tp-5-letter-spacing);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-300);
+}
+
+.detailsTitle {
+  font: var(--tp-1);
+  color: var(--grey-950);
+  margin-bottom: var(--spacing-400);
+}
+
+.detailsText {
+  font: var(--tp-3r);
+  margin-bottom: var(--spacing-400);
+}
+
+.priceContainer {
+  margin-bottom: var(--spacing-400);
+}
+
+.priceNewContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-200);
+  margin-bottom: var(--spacing-100);
+}
+
+.priceNew {
+  font: var(--tp-2);
+  color: var(--grey-950);
+}
+
+.priceDiscount {
+  font: var(--tp-3b);
+  color: var(--white);
+  background-color: var(--grey-950);
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.6rem;
+  line-height: 1;
+}
+
+.priceOld {
+  font: var(--tp-3b);
+  color: var(--grey-500);
+  text-decoration: line-through;
+}
+
+@media (max-width: 48em) {
+  .detailsTitle,
+  .detailsText,
+  .priceContainer {
+    margin-bottom: var(--spacing-300);
+  }
+
+  .priceNewContainer {
+    gap: var(--spacing-300);
+  }
+}
+
+@media (max-width: 24em) {
+  .detailsSpan {
+    margin-bottom: var(--spacing-200);
+  }
+
+  .detailsTitle {
+    font: var(--tp-2);
+    margin-bottom: var(--spacing-200);
+  }
+
+  .priceContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-300);
+  }
+
+  .priceNewContainer {
+    margin-bottom: 0;
+  }
+}

@@ -1,0 +1,84 @@
+.buttonsContainer {
+  display: flex;
+  gap: var(--spacing-200);
+}
+
+.amountContainer {
+  flex: 1;
+  background-color: var(--grey-50);
+  border-radius: 1rem;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.minusButton,
+.plusButton {
+  height: 100%;
+  padding: 0 var(--spacing-100);
+  transition: opacity 0.2s;
+}
+
+.minusButton:hover,
+.plusButton:hover {
+  opacity: 0.6;
+}
+
+.amountInfo {
+  font: var(--tp-3b);
+  color: var(--grey-950);
+}
+
+.addCartButton {
+  flex: 2;
+  background-color: var(--orange-500);
+  color: var(--black);
+  border-radius: 1rem;
+  box-shadow: 0 2rem 5rem -2rem var(--orange-500);
+  transition: opacity 0.2s;
+  padding: var(--spacing-200);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-200);
+}
+
+.addCartButton:hover {
+  opacity: 0.6;
+}
+
+.addCartText {
+  font: var(--tp-3b);
+}
+
+.addCartIcon {
+  filter: brightness(0);
+}
+
+@media (max-width: 48em) {
+  .buttonsContainer {
+    gap: var(--spacing-100);
+  }
+
+  .amountContainer,
+  .addCartButton {
+    flex: 1;
+  }
+}
+
+@media (max-width: 24em) {
+  .buttonsContainer {
+    flex-direction: column;
+    gap: var(--spacing-200);
+  }
+
+  .minusButton,
+  .plusButton {
+    height: 100%;
+    padding: var(--spacing-200) var(--spacing-100);
+    transition: opacity 0.2s;
+  }
+}
